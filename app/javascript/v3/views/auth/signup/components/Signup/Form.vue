@@ -8,7 +8,7 @@ import { useAlert } from 'dashboard/composables';
 import { DEFAULT_REDIRECT_URL } from 'dashboard/constants/globals';
 import VueHcaptcha from '@hcaptcha/vue3-hcaptcha';
 import FormInput from '../../../../../components/Form/Input.vue';
-import NextButton from 'dashboard/components-next/button/Button.vue';
+import Spinner from 'shared/components/Spinner.vue';
 import PasswordRequirements from './PasswordRequirements.vue';
 import { isValidPassword } from 'shared/helpers/Validators';
 import GoogleOAuthButton from '../../../../../components/GoogleOauth/Button.vue';
@@ -120,6 +120,7 @@ const onCaptchaError = () => {
         v-model="credentials.email"
         type="email"
         name="email_address"
+        auth-theme
         :class="{ error: v$.credentials.email.$error }"
         :label="$t('REGISTER.EMAIL.LABEL')"
         :placeholder="$t('REGISTER.EMAIL.PLACEHOLDER')"
@@ -132,6 +133,7 @@ const onCaptchaError = () => {
           v-model="credentials.password"
           type="password"
           name="password"
+          auth-theme
           :class="{ error: v$.credentials.password.$error }"
           :label="$t('LOGIN.PASSWORD.LABEL')"
           :placeholder="$t('SET_NEW_PASSWORD.PASSWORD.PLACEHOLDER')"
@@ -167,21 +169,21 @@ const onCaptchaError = () => {
         @challenge-expired="onCaptchaError"
         @closed="onCaptchaError"
       />
-      <NextButton
-        lg
+      <button
         type="submit"
         data-testid="submit_button"
-        class="w-full font-medium"
-        :label="$t('REGISTER.SUBMIT')"
         :disabled="isSignupInProgress || !isFormValid"
-        :is-loading="isSignupInProgress"
-      />
+        class="flex w-full items-center justify-center rounded-lg !bg-orange-500 px-4 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:!bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 disabled:opacity-50"
+      >
+        <Spinner v-if="isSignupInProgress" class="!h-5 !w-5" />
+        <span v-else>{{ $t('REGISTER.SUBMIT') }}</span>
+      </button>
     </form>
     <GoogleOAuthButton v-if="showGoogleOAuth" class="mt-3">
       {{ $t('REGISTER.OAUTH.GOOGLE_SIGNUP') }}
     </GoogleOAuthButton>
     <p
-      class="text-sm mt-5 mb-0 text-n-slate-11 [&>a]:text-n-blue-10 [&>a]:font-medium [&>a]:hover:text-n-blue-11"
+      class="text-sm mt-5 mb-0 text-slate-600 [&>a]:text-orange-500 [&>a]:font-medium [&>a]:hover:text-orange-600"
       v-html="termsLink"
     />
   </div>

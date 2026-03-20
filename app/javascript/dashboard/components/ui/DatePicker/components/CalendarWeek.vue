@@ -108,7 +108,7 @@ const isNextDayInRange = day => {
 
 const dayClasses = day => ({
   'text-n-slate-10 pointer-events-none': !isInCurrentMonth(day),
-  'text-n-slate-12 hover:text-n-slate-12 hover:bg-n-blue-6 dark:hover:bg-n-blue-7':
+  'text-n-slate-12 hover:text-n-slate-12 hover:bg-n-amber-6 dark:hover:bg-n-amber-7':
     isInCurrentMonth(day),
   'bg-n-brand text-white':
     isSelectedStartOrEndDate(day) && isInCurrentMonth(day),
@@ -116,7 +116,7 @@ const dayClasses = day => ({
     (isInRange(day) || isHoveringInRange(day)) &&
     !isSelectedStartOrEndDate(day) &&
     isInCurrentMonth(day),
-  'outline outline-1 outline-n-blue-8 -outline-offset-1 !text-n-blue-11':
+  'outline outline-1 outline-n-amber-8 -outline-offset-1 !text-n-brand-11':
     isToday(props.currentDate, day) && !isSelectedStartOrEndDate(day),
 });
 </script>

@@ -226,7 +226,11 @@ export const colors = {
     },
 
     black: '#000000',
-    brand: '#2781F6',
+    brand: {
+      DEFAULT: '#f97316',
+      10: '#ea580c', // hover/active
+      11: '#c2410c', // text
+    },
     background: 'rgb(var(--background-color) / <alpha-value>)',
     'input-background': 'rgba(var(--background-input-box))',
     surface: {

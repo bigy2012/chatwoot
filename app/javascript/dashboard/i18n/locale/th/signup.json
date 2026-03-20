@@ -45,6 +45,7 @@
       "ERROR_MESSAGE": "Could not connect to Woot server. Please try again."
     },
     "SUBMIT": "Create account",
-    "HAVE_AN_ACCOUNT": "มีบัญชีอยู่แล้ว?"
+    "HAVE_AN_ACCOUNT": "มีบัญชีอยู่แล้ว? ",
+    "LOGIN_LINK": "เข้าสู่ระบบ"
   }
 }

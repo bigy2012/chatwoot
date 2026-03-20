@@ -6,6 +6,7 @@ defineProps({
   hasError: { type: Boolean, default: false },
   helpMessage: { type: String, default: '' },
   errorMessage: { type: String, default: '' },
+  authTheme: { type: Boolean, default: false },
 });
 </script>
 
@@ -14,8 +15,14 @@ defineProps({
     <label
       v-if="label"
       :for="name"
-      class="flex justify-between text-sm font-medium leading-6 text-n-slate-12"
-      :class="{ 'text-n-ruby-12': hasError }"
+      class="flex justify-between text-sm font-medium leading-6"
+      :class="[
+        hasError
+          ? 'text-red-600'
+          : authTheme
+            ? 'text-slate-700'
+            : 'text-n-slate-12',
+      ]"
     >
       <slot name="label">
         {{ label }}

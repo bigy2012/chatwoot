@@ -1,6 +1,13 @@
 {
   "LOGIN": {
     "TITLE": "Login to Chatwoot",
+    "HERO": {
+      "TITLE": "ระบบรวมแชทพร้อม AI",
+      "SUBTITLE": "จัดการลูกค้าทุกช่องทางในที่เดียว",
+      "WHATSAPP": "WhatsApp",
+      "LINE": "LINE",
+      "FACEBOOK": "Facebook"
+    },
     "EMAIL": {
       "LABEL": "อีเมล์",
       "PLACEHOLDER": "example{'@'}companyname.com",
@@ -21,6 +28,7 @@
       "NO_ACCOUNT_FOUND": "We couldn't find an account for your email address."
     },
     "FORGOT_PASSWORD": "ลืมรหัสผ่าน?",
+    "BACK_TO_HOME": "← กลับหน้าหลัก",
     "CREATE_NEW_ACCOUNT": "สร้างบัญชีใหม่",
     "SUBMIT": "เข้าสู่ระบบ",
     "SAML": {

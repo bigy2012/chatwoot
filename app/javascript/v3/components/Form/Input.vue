@@ -32,6 +32,7 @@ const props = defineProps({
     default: 'base',
     validator: value => ['base', 'compact'].includes(value),
   },
+  authTheme: { type: Boolean, default: false },
 });
 
 const FIELDS = {
@@ -67,6 +68,7 @@ const currentInputType = computed(() => {
     :name="name"
     :has-error="hasError"
     :error-message="errorMessage"
+    :auth-theme="authTheme"
   >
     <template #rightOfLabel>
       <slot />
@@ -76,17 +78,25 @@ const currentInputType = computed(() => {
       v-model="model"
       :name="name"
       :type="currentInputType"
-      class="block w-full border-none rounded-md shadow-sm bg-n-alpha-black2 appearance-none outline outline-1 focus:outline focus:outline-1 text-n-slate-12 placeholder:text-n-slate-10 sm:text-sm sm:leading-6 px-3 py-3"
-      :class="{
-        'error outline-n-ruby-8 dark:outline-n-ruby-8 hover:outline-n-ruby-9 dark:hover:outline-n-ruby-9 disabled:outline-n-ruby-8 dark:disabled:outline-n-ruby-8':
-          hasError,
-        'outline-n-weak dark:outline-n-weak hover:outline-n-slate-6 dark:hover:outline-n-slate-6 focus:outline-n-brand dark:focus:outline-n-brand':
-          !hasError,
-        'px-3 py-3': spacing === 'base',
-        'px-3 py-2 mb-0': spacing === 'compact',
-        'pl-9': icon,
-        'pr-10': isPasswordField,
-      }"
+      class="block w-full rounded-lg appearance-none outline outline-1 focus:outline-2 text-slate-900 placeholder:text-slate-400 sm:text-sm sm:leading-6 px-4 py-3 transition-colors"
+      :class="[
+        hasError &&
+          authTheme &&
+          'outline-red-500 hover:outline-red-600 focus:outline-red-500 focus:ring-2 focus:ring-red-500/20',
+        hasError &&
+          !authTheme &&
+          'error outline-n-ruby-8 dark:outline-n-ruby-8 hover:outline-n-ruby-9 dark:hover:outline-n-ruby-9',
+        !hasError &&
+          authTheme &&
+          'bg-white outline-slate-300 hover:outline-slate-400 focus:outline-orange-500 focus:ring-2 focus:ring-orange-500/20',
+        !hasError &&
+          !authTheme &&
+          'outline-n-weak dark:outline-n-weak hover:outline-n-slate-6 dark:hover:outline-n-slate-6 focus:outline-n-brand dark:focus:outline-n-brand bg-n-alpha-black2 shadow-sm',
+        spacing === 'base' && (authTheme ? 'px-4 py-3' : 'px-3 py-3'),
+        spacing === 'compact' && 'px-3 py-2 mb-0',
+        icon && 'pl-9',
+        isPasswordField && 'pr-10',
+      ]"
     />
     <Button
       v-if="isPasswordField"
